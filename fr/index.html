@@ -47,16 +47,12 @@
   --titre: Didot, "Bodoni 72", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", ui-serif, serif;
   --texte: "Avenir Next", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
 }
-/* Les couleurs de chaque logo */
-[data-plateforme="youtube"] { --fond: #fff; --bloc: #f00; --encre: #0f0f0f; }
-[data-plateforme="youtube"] .lien svg { color: #fff; }
-[data-plateforme="instagram"] {
-  --fond: linear-gradient(90deg, #c3246c 25%, #8f2bb0 65%, #5b45cf);
-  --bloc: linear-gradient(60deg, #fdc04e, #f5701f 32%, #d62976 80%);
-}
-[data-plateforme="tiktok"] { --fond: #000; --bloc: #000; filter: drop-shadow(-2px 0 0 #25f4ee) drop-shadow(2px 0 0 #fe2c55); }
-[data-plateforme="tiktok"] .lien svg { filter: drop-shadow(-1.3px -1px 0 #25f4ee) drop-shadow(1.3px 1px 0 #fe2c55); }
-[data-plateforme="rednote"] { --fond: #d8142f; --bloc: #ff2442; }
+/* La couleur du logo, adoucie, seulement derrière l'icône */
+[data-plateforme="youtube"] { --bloc: #c93a36; }
+[data-plateforme="instagram"] { --bloc: linear-gradient(60deg, #cf8a45, #c2553f 35%, #a93a68 70%, #7c3f94); }
+[data-plateforme="tiktok"] { --bloc: #05070d; }
+[data-plateforme="tiktok"] .lien svg { filter: drop-shadow(-1.2px -.9px 0 #4fc9c6) drop-shadow(1.2px .9px 0 #d9506c); }
+[data-plateforme="rednote"] { --bloc: #c9374c; }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--nuit); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
@@ -99,29 +95,28 @@ ul + ul { margin-top: 30px; }
   position: relative; isolation: isolate;
   display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; align-items: center;
   min-height: 76px; padding: 10px calc(var(--biais) + 12px) 10px calc(var(--biais) + 10px);
-  color: var(--encre, #fff); text-decoration: none;
+  color: var(--ivoire); text-decoration: none;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
+.lien::before, .lien::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--biais) / 2); transform: skewX(-19deg); }
 .lien::before {
-  content: ""; position: absolute; inset: 0; z-index: -2; background: var(--fond, #1f4fd6);
-  clip-path: polygon(var(--biais) 0, 100% 0, calc(100% - var(--biais)) 100%, 0 100%);
+  right: calc(var(--biais) / 2); z-index: -2; border-radius: 12px;
+  background: #15233f; box-shadow: inset 0 0 0 1px rgb(251 243 230 / .13);
   transition: background-color .15s;
 }
 /* Bloc coloré derrière l'icône */
-.lien::after {
-  content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--biais) * 2 + 50px); z-index: -1; background: var(--bloc, #1638a0);
-  clip-path: polygon(var(--biais) 0, 100% 0, calc(100% - var(--biais)) 100%, 0 100%);
-}
+.lien::after { width: calc(var(--biais) + 50px); z-index: -1; border-radius: 12px 0 0 12px; background: var(--bloc, #2c4a86); }
 .lien svg { width: 30px; height: 30px; display: block; margin-right: 31px; }
 .creux { fill: var(--bloc); }
-.nom { display: block; font: 400 1.5rem/1.15 var(--titre); }
+.nom { display: block; font: 600 1.25rem/1.25 var(--texte); }
+.compte { color: #c3cbdc; }
 .compte { display: block; font-size: .875rem; line-height: 1.35; overflow-wrap: anywhere; }
 .langue { display: flex; align-items: center; gap: 7px; font-size: .9375rem; white-space: nowrap; }
 .drapeau { flex: none; }
 .langues button { display: flex; align-items: center; gap: 7px; }
 .langues .drapeau { width: 21px; height: 14px; border-radius: 2px; margin-bottom: 3px; }
-.lien .drapeau { width: 24px; height: 16px; margin: 0; border-radius: 2px; box-shadow: 0 0 0 1px rgb(6 16 38 / .22); filter: none !important; }
-.lien:hover { filter: brightness(1.12); }
+.lien .drapeau { width: 24px; height: 16px; margin: 0; border-radius: 2px; box-shadow: 0 0 0 1px rgb(6 16 38 / .22); filter: none !important; opacity: .92; }
+.lien:hover::before { background: #1e3056; }
 .lien:active { transform: scale(.98); }
 :focus-visible { outline: 3px solid var(--ivoire); outline-offset: 3px; }
 .panne { padding: 18px 0; }
@@ -154,13 +149,13 @@ ul + ul { margin-top: 30px; }
   ul { gap: 3px; }
   ul + ul { margin-top: clamp(13px, 2.7vh, 24px); }
   .lien { min-height: var(--rang); padding-top: 2px; padding-bottom: 2px; }
-  .nom { font-size: 1.375rem; line-height: 1.1; }
+  .nom { font-size: 1.125rem; line-height: 1.2; }
   .compte { font-size: .8125rem; line-height: 1.3; }
 }
 
 @media (max-width: 429px) {
   .lien { column-gap: 7px; padding-right: calc(var(--biais) + 5px); padding-left: calc(var(--biais) + 6px); }
-  .lien::after { width: calc(var(--biais) * 2 + 40px); }
+  .lien::after { width: calc(var(--biais) + 40px); }
   .lien svg { width: 28px; height: 28px; margin-right: 26px; }
   .langue { gap: 6px; font-size: .875rem; }
   .lien .drapeau { width: 21px; height: 14px; }
@@ -168,7 +163,7 @@ ul + ul { margin-top: 30px; }
 @media (max-width: 359px) {
   :root { --biais: 18px; }
   .lien { column-gap: 6px; padding-left: calc(var(--biais) + 2px); padding-right: calc(var(--biais) + 3px); }
-  .lien::after { width: calc(var(--biais) * 2 + 30px); }
+  .lien::after { width: calc(var(--biais) + 30px); }
   .lien svg { width: 24px; height: 24px; margin-right: 19px; }
   .lien .drapeau { width: 18px; height: 12px; margin: 0; }
   .langue { gap: 4px; font-size: .8125rem; }
