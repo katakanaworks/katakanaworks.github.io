@@ -88,8 +88,8 @@ h1 { font: 400 clamp(2.35rem, 11.4vw, 3.5rem)/1.04 var(--titre); letter-spacing:
 .phrase { margin-top: 8px; color: var(--ivoire-doux); text-wrap: balance; }
 
 /* Boutons : la pente reprend celle du trait du logo */
-ul { list-style: none; padding: 0; display: grid; gap: 10px; }
-h2 { font: 500 .9375rem/1.4 var(--texte); color: var(--ivoire-doux); margin: 22px 0 10px; }
+ul { list-style: none; padding: 0; display: grid; gap: 4px; }
+ul + ul { margin-top: 18px; }
 .lien {
   position: relative; isolation: isolate;
   display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; align-items: center;
@@ -124,25 +124,37 @@ h2 { font: 500 .9375rem/1.4 var(--texte); color: var(--ivoire-doux); margin: 22p
 :focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; }
 .panne { padding: 18px 0; }
 
-/* Téléphone : le regard en grand, puis le nom et tous les comptes */
+/* Téléphone : tout tient sur un écran. Les boutons suivent la hauteur, le regard prend la place restante. */
 @media (max-width: 899px) {
-  body { position: relative; isolation: isolate; }
-  body::before {
-    content: ""; position: absolute; inset: 0 0 auto; height: min(66vw, 400px); z-index: -1;
+  :root { --rang: clamp(48px, 8.3vh, 64px); --ecran: 100vh; }
+  @supports (height: 1svh) { :root { --rang: clamp(48px, 8.3svh, 64px); --ecran: 100svh; } }
+  body { padding-top: calc(env(safe-area-inset-top) + 4px); padding-bottom: calc(env(safe-area-inset-bottom) + 12px); overflow-x: hidden; }
+  .page {
+    display: flex; flex-direction: column;
+    min-height: calc(var(--ecran) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);
+  }
+  .langues button { color: var(--ivoire); }
+  .langues { position: relative; z-index: 1; }
+  header {
+    position: relative; isolation: isolate; flex: 1 0 auto; max-height: calc(66vw + 24px);
+    grid-template-columns: auto 1fr; column-gap: 14px; align-content: end; align-items: center; padding: 20px 0 14px;
+  }
+  header::before {
+    content: ""; position: absolute; top: -48px; left: 50%; width: 100vw; height: min(100% + 24px, 68vw); transform: translateX(-50%); z-index: -1;
     background: url(regard.webp) center 58% / cover no-repeat;
     -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 60%, transparent);
     mask-image: linear-gradient(transparent, #000 16%, #000 60%, transparent);
   }
-  .langues button { color: var(--ivoire); }
-  header { grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; padding: calc(min(50vw, 310px) - 52px) 0 18px; }
-  .logo { width: clamp(66px, 21.5vw, 104px); height: auto; margin-left: 0; }
+  .logo { width: clamp(60px, min(21.5vw, 11vh), 104px); height: auto; margin-left: 0; }
   .serie { display: none; }
   .identite { grid-column: auto; padding: 0; }
   h1 { font-size: clamp(1.6rem, 8.9vw, 2.9rem); }
-  .phrase { margin-top: 4px; font-size: .875rem; line-height: 1.4; color: var(--ivoire); }
-  ul { gap: 8px; }
-  h2 { margin: 14px 0 8px; color: var(--ivoire); }
-  .lien { min-height: 70px; padding-top: 7px; padding-bottom: 7px; }
+  .phrase { margin-top: 3px; font-size: .875rem; line-height: 1.35; color: var(--ivoire); }
+  ul { gap: 3px; }
+  ul + ul { margin-top: 10px; }
+  .lien { min-height: var(--rang); padding-top: 2px; padding-bottom: 2px; }
+  .nom { font-size: 1.375rem; line-height: 1.1; }
+  .compte { font-size: .8125rem; line-height: 1.3; }
 }
 
 @media (max-width: 359px) {
@@ -150,7 +162,6 @@ h2 { font: 500 .9375rem/1.4 var(--texte); color: var(--ivoire-doux); margin: 22p
   .lien { column-gap: 6px; padding-left: calc(var(--biais) + 2px); padding-right: calc(var(--biais) + 3px); }
   .lien::after { width: calc(var(--biais) * 2 + 30px); }
   .lien svg { width: 26px; height: 26px; margin-right: 19px; }
-  .compte { font-size: .8125rem; }
 }
 
 /* Ordinateur */
@@ -198,12 +209,12 @@ h2 { font: 500 .9375rem/1.4 var(--texte); color: var(--ivoire-doux); margin: 22p
   "use strict";
 
   var TEXTES = {
-    fr: { html: "fr", nom: "Français", phrase: "Pouvoir, magie et dilemmes humains. Un chapitre à la fois.", autres: "Autres langues", panne: "Les liens ne s’affichent pas pour le moment. Réessaie dans quelques minutes." },
-    en: { html: "en", nom: "English", phrase: "Power, magic, and impossible choices. One chapter at a time.", autres: "Other languages", panne: "The links aren’t loading right now. Try again in a few minutes." },
-    zh: { html: "zh-Hans", nom: "中文", phrase: "每个故事，都是另一个世界。", autres: "其他语言", panne: "链接暂时无法显示，请几分钟后再试。" }
+    fr: { html: "fr", nom: "Français", phrase: "Pouvoir, magie et dilemmes humains. Un chapitre à la fois.", panne: "Les liens ne s’affichent pas pour le moment. Réessaie dans quelques minutes." },
+    en: { html: "en", nom: "English", phrase: "Power, magic, and impossible choices. One chapter at a time.", panne: "The links aren’t loading right now. Try again in a few minutes." },
+    zh: { html: "zh-Hans", nom: "中文", phrase: "每个故事，都是另一个世界。", panne: "链接暂时无法显示，请几分钟后再试。" }
   };
   // Langue du visiteur d'abord, puis chinois, anglais, français.
-  var REPLI = { fr: ["fr", "zh", "en"], en: ["en", "zh", "fr"], zh: ["zh", "en", "fr"] };
+  var ORDRE = { fr: ["fr", "zh", "en"], en: ["en", "zh", "fr"], zh: ["zh", "en", "fr"] };
 
   var ICONES = {
     tiktok: '<path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>',
@@ -261,13 +272,6 @@ h2 { font: 500 .9375rem/1.4 var(--texte); color: var(--ivoire-doux); margin: 22p
     return li;
   }
 
-  function liste(liens, classe) {
-    var ul = el("ul", classe);
-    ul.setAttribute("role", "list");
-    liens.forEach(function (l) { ul.append(bouton(l)); });
-    return ul;
-  }
-
   function afficher(langue) {
     var t = TEXTES[langue];
     document.documentElement.lang = t.html;
@@ -282,14 +286,24 @@ h2 { font: 500 .9375rem/1.4 var(--texte); color: var(--ivoire-doux); margin: 22p
     zone.textContent = "";
     if (!liens.length) { zone.append(el("p", "panne", t.panne)); return; }
 
-    var siens = liens.filter(function (l) { return l.langue === langue; });
-    var autres = [];
-    REPLI[langue].forEach(function (code) {
-      if (code !== langue) autres = autres.concat(liens.filter(function (l) { return l.langue === code; }));
+    // Une liste par plateforme, dans l'ordre de liens.js. Dans chacune, la langue du visiteur d'abord.
+    var trouve = liens.some(function (l) { return l.langue === langue; });
+    var plateformes = [];
+    liens.forEach(function (l) { if (plateformes.indexOf(l.plateforme) < 0) plateformes.push(l.plateforme); });
+    plateformes.forEach(function (nom) {
+      var ul = el("ul");
+      ul.setAttribute("role", "list");
+      ul.setAttribute("aria-label", nom);
+      ORDRE[langue].forEach(function (code) {
+        liens.forEach(function (l) {
+          if (l.plateforme !== nom || l.langue !== code) return;
+          var li = bouton(l);
+          if (code === langue || !trouve) li.className = "principal";
+          ul.append(li);
+        });
+      });
+      zone.append(ul);
     });
-    if (!siens.length) { zone.append(liste(autres, "principal")); return; }
-    zone.append(liste(siens, "principal"));
-    if (autres.length) zone.append(el("h2", "", t.autres), liste(autres, "secondaire"));
   }
 
   document.querySelectorAll("[data-langue]").forEach(function (b) {
