@@ -14,6 +14,7 @@
 */
 window.LIENS = [
   { plateforme: "REDnote",   langue: "zh", compte: "小红书 · katakanaworks", url: "https://www.rednote.com/user/profile/6a3d80b6000000000e03b800" },
+  { plateforme: "TikTok",    langue: "en", compte: "@katakanaworks.en", url: "https://www.tiktok.com/@katakanaworks.en" },
   { plateforme: "Instagram", langue: "en", compte: "@katakanaworks.en", url: "https://www.instagram.com/katakanaworks.en/" },
   { plateforme: "TikTok",    langue: "fr", compte: "@katakanaworks",    url: "https://www.tiktok.com/@katakanaworks" },
   { plateforme: "Instagram", langue: "fr", compte: "@katakanaworks",    url: "https://www.instagram.com/katakanaworks/" },
