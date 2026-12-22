@@ -30,7 +30,7 @@
 <link rel="icon" type="image/png" href="../icone-64.png">
 <link rel="apple-touch-icon" href="../icone-180.png">
 <link rel="preload" as="image" href="../logo.webp">
-<link rel="preload" as="image" href="../regard.webp" media="(max-width: 899px)">
+<link rel="preload" as="image" href="../regard.webp">
 
 <style>
 :root {
@@ -47,10 +47,16 @@
   --titre: Didot, "Bodoni 72", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", ui-serif, serif;
   --texte: "Avenir Next", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
 }
-/* Une couleur par langue : chinois rouge, anglais doré, français bleu */
-[data-couleur="zh"] { --fond: #cf2410; --bloc: #97190a; --encre: var(--ivoire); }
-[data-couleur="en"] { --fond: #f5b83d; --bloc: #c98a12; --encre: var(--nuit); }
-[data-couleur="fr"] { --fond: #1f4fd6; --bloc: #1638a0; --encre: var(--ivoire); --trait: #6d9aff; }
+/* Les couleurs de chaque logo */
+[data-plateforme="youtube"] { --fond: #fff; --bloc: #f00; --encre: #0f0f0f; }
+[data-plateforme="youtube"] .lien svg { color: #fff; }
+[data-plateforme="instagram"] {
+  --fond: linear-gradient(90deg, #c3246c 25%, #8f2bb0 65%, #5b45cf);
+  --bloc: linear-gradient(60deg, #fdc04e, #f5701f 32%, #d62976 80%);
+}
+[data-plateforme="tiktok"] { --fond: #000; --bloc: #000; filter: drop-shadow(-2px 0 0 #25f4ee) drop-shadow(2px 0 0 #fe2c55); }
+[data-plateforme="tiktok"] .lien svg { filter: drop-shadow(-1.3px -1px 0 #25f4ee) drop-shadow(1.3px 1px 0 #fe2c55); }
+[data-plateforme="rednote"] { --fond: #d8142f; --bloc: #ff2442; }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--nuit); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
@@ -77,41 +83,44 @@ body {
 .langues span { display: inline-block; padding: 6px 0; border-bottom: 3px solid transparent; }
 .langues button:hover { color: var(--ivoire); }
 .langues [aria-pressed="true"] { color: var(--ivoire); }
-.langues [aria-pressed="true"] span { border-color: var(--trait, var(--fond)); }
+.langues [aria-pressed="true"] span { border-color: var(--rouge); }
 
 /* En-tête */
 header { display: grid; grid-template-columns: 1fr auto; align-items: start; padding: 14px 0 26px; }
 .logo { width: 150px; height: 150px; display: block; margin-left: -4px; }
-.serie { justify-self: end; font: 400 1.25rem/1 var(--mincho); writing-mode: vertical-rl; letter-spacing: .16em; padding-top: 10px; }
 .identite { grid-column: 1 / -1; padding-top: 12px; }
 h1 { font: 400 clamp(2.35rem, 11.4vw, 3.5rem)/1.04 var(--titre); letter-spacing: -.015em; white-space: nowrap; }
 .phrase { margin-top: 8px; color: var(--ivoire-doux); text-wrap: balance; }
 
 /* Boutons : la pente reprend celle du trait du logo */
 ul { list-style: none; padding: 0; display: grid; gap: 4px; }
-ul + ul { margin-top: 18px; }
+ul + ul { margin-top: 30px; }
 .lien {
   position: relative; isolation: isolate;
   display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; align-items: center;
-  min-height: 82px; padding: 10px calc(var(--biais) + 12px) 10px calc(var(--biais) + 10px);
-  color: var(--encre); text-decoration: none;
+  min-height: 76px; padding: 10px calc(var(--biais) + 12px) 10px calc(var(--biais) + 10px);
+  color: var(--encre, #fff); text-decoration: none;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 .lien::before {
-  content: ""; position: absolute; inset: 0; z-index: -2; background: var(--fond);
+  content: ""; position: absolute; inset: 0; z-index: -2; background: var(--fond, #1f4fd6);
   clip-path: polygon(var(--biais) 0, 100% 0, calc(100% - var(--biais)) 100%, 0 100%);
   transition: background-color .15s;
 }
 /* Bloc coloré derrière l'icône */
 .lien::after {
-  content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--biais) * 2 + 50px); z-index: -1; background: var(--bloc);
+  content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--biais) * 2 + 50px); z-index: -1; background: var(--bloc, #1638a0);
   clip-path: polygon(var(--biais) 0, 100% 0, calc(100% - var(--biais)) 100%, 0 100%);
 }
 .lien svg { width: 30px; height: 30px; display: block; margin-right: 31px; }
 .creux { fill: var(--bloc); }
 .nom { display: block; font: 400 1.5rem/1.15 var(--titre); }
 .compte { display: block; font-size: .875rem; line-height: 1.35; overflow-wrap: anywhere; }
-.langue { font-size: .9375rem; }
+.langue { display: flex; align-items: center; gap: 7px; font-size: .9375rem; white-space: nowrap; }
+.drapeau { flex: none; }
+.langues button { display: flex; align-items: center; gap: 7px; }
+.langues .drapeau { width: 21px; height: 14px; border-radius: 2px; margin-bottom: 3px; }
+.lien .drapeau { width: 24px; height: 16px; margin: 0; border-radius: 2px; box-shadow: 0 0 0 1px rgb(6 16 38 / .22); filter: none !important; }
 .lien:hover { filter: brightness(1.12); }
 .lien:active { transform: scale(.98); }
 :focus-visible { outline: 3px solid var(--ivoire); outline-offset: 3px; }
@@ -119,8 +128,8 @@ ul + ul { margin-top: 18px; }
 
 /* Téléphone : tout tient sur un écran. Les boutons suivent la hauteur, le regard prend la place restante. */
 @media (max-width: 899px) {
-  :root { --rang: clamp(48px, 8.3vh, 64px); --ecran: 100vh; }
-  @supports (height: 1svh) { :root { --rang: clamp(48px, 8.3svh, 64px); --ecran: 100svh; } }
+  :root { --rang: clamp(48px, 7.8vh, 64px); --ecran: 100vh; }
+  @supports (height: 1svh) { :root { --rang: clamp(48px, 7.8svh, 64px); --ecran: 100svh; } }
   body { padding-top: calc(env(safe-area-inset-top) + 4px); padding-bottom: calc(env(safe-area-inset-bottom) + 12px); overflow-x: hidden; }
   .page {
     display: flex; flex-direction: column;
@@ -139,36 +148,59 @@ ul + ul { margin-top: 18px; }
     mask-image: linear-gradient(transparent, #000 16%, #000 60%, transparent);
   }
   .logo { width: clamp(60px, min(21.5vw, 11vh), 104px); height: auto; margin-left: 0; }
-  .serie { display: none; }
   .identite { grid-column: auto; padding: 0; }
   h1 { font-size: clamp(1.6rem, 8.9vw, 2.9rem); }
   .phrase { margin-top: 3px; font-size: .875rem; line-height: 1.35; color: var(--ivoire); }
   ul { gap: 3px; }
-  ul + ul { margin-top: 10px; }
+  ul + ul { margin-top: clamp(13px, 2.7vh, 24px); }
   .lien { min-height: var(--rang); padding-top: 2px; padding-bottom: 2px; }
   .nom { font-size: 1.375rem; line-height: 1.1; }
   .compte { font-size: .8125rem; line-height: 1.3; }
 }
 
+@media (max-width: 429px) {
+  .lien { column-gap: 7px; padding-right: calc(var(--biais) + 5px); padding-left: calc(var(--biais) + 6px); }
+  .lien::after { width: calc(var(--biais) * 2 + 40px); }
+  .lien svg { width: 28px; height: 28px; margin-right: 26px; }
+  .langue { gap: 6px; font-size: .875rem; }
+  .lien .drapeau { width: 21px; height: 14px; }
+}
 @media (max-width: 359px) {
   :root { --biais: 18px; }
   .lien { column-gap: 6px; padding-left: calc(var(--biais) + 2px); padding-right: calc(var(--biais) + 3px); }
   .lien::after { width: calc(var(--biais) * 2 + 30px); }
-  .lien svg { width: 26px; height: 26px; margin-right: 19px; }
+  .lien svg { width: 24px; height: 24px; margin-right: 19px; }
+  .lien .drapeau { width: 18px; height: 12px; margin: 0; }
+  .langue { gap: 4px; font-size: .8125rem; }
+  .compte { font-size: .75rem; }
 }
 
-/* Ordinateur */
+/* Ordinateur : le regard à gauche, le nom dessous, les comptes à droite */
 @media (min-width: 900px) {
-  body { padding: 28px 56px 56px; display: grid; }
-  .page { max-width: 68rem; width: 100%; display: grid; grid-template: auto 1fr / 1fr 27rem; column-gap: 88px; align-items: center; }
+  body { position: relative; isolation: isolate; display: grid; padding: 28px 56px 56px; overflow-x: hidden; }
+  :root { --image: min(100vw - 27rem - 56px, 50vw + 13rem); }
+  body::before {
+    content: ""; position: absolute; top: 0; left: 0; z-index: -1; width: calc(var(--image)); height: min(calc(var(--image) * .67), 100%);
+    background: url(../regard.webp) center 58% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 62%, transparent), linear-gradient(to right, #000 68%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(transparent, #000 14%, #000 62%, transparent), linear-gradient(to right, #000 68%, transparent);
+    mask-composite: intersect;
+  }
+  .page { max-width: 80rem; width: 100%; display: grid; grid-template: auto 1fr / 1fr 27rem; column-gap: 72px; }
   .langues { grid-column: 1 / -1; justify-content: flex-end; }
-  header { padding: 0 0 40px; }
-  main { padding-bottom: 40px; }
-  .logo { width: 290px; height: 290px; margin-left: -8px; }
-  .serie { font-size: 1.75rem; }
-  .identite { padding-top: 24px; }
-  h1 { font-size: clamp(3.75rem, 5.9vw, 4.75rem); }
-  .phrase { font-size: 1.125rem; margin-top: 14px; }
+  .langues button { color: var(--ivoire); }
+  header, main { align-self: center; }
+  header { height: 100%; max-height: 35rem; grid-template-columns: auto 1fr; column-gap: 22px; align-content: end; align-items: center; padding: 0; }
+  .logo { width: clamp(96px, 9.6vw, 150px); height: auto; margin: 0; }
+  .identite { grid-column: auto; padding: 0; }
+  h1 { font-size: clamp(2.3rem, 3.9vw, 4rem); }
+  .phrase { color: var(--ivoire); font-size: 1.0625rem; margin-top: 6px; }
+}
+@media (min-width: 900px) and (max-height: 760px) {
+  .lien { min-height: 62px; padding-top: 5px; padding-bottom: 5px; }
+  ul + ul { margin-top: 22px; }
+  body { padding-top: 16px; padding-bottom: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (forced-colors: active) { .lien { border: 1px solid; } }
@@ -177,14 +209,13 @@ ul + ul { margin-top: 18px; }
 <body>
 <div class="page">
   <nav class="langues" aria-label="语言 · Language · Langue">
-    <button type="button" data-langue="zh" data-couleur="zh" lang="zh-Hans"><span>中文</span></button>
-    <button type="button" data-langue="en" data-couleur="en" lang="en"><span>English</span></button>
-    <button type="button" data-langue="fr" data-couleur="fr" lang="fr"><span>Français</span></button>
+    <button type="button" data-langue="zh" lang="zh-Hans"><span>中文</span></button>
+    <button type="button" data-langue="en" lang="en"><span>English</span></button>
+    <button type="button" data-langue="fr" lang="fr"><span>Français</span></button>
   </nav>
 
   <header>
     <img class="logo" src="../logo.webp" width="480" height="480" alt="">
-    <p class="serie" lang="ja">俺の代わりに</p>
     <div class="identite">
       <h1 translate="no">Katakana Works</h1>
       <p class="phrase" id="phrase"></p>
@@ -196,18 +227,16 @@ ul + ul { margin-top: 18px; }
   </main>
 </div>
 
-<script src="../liens.js?v=2"></script>
+<script src="../liens.js?v=3"></script>
 <script>
 (function () {
   "use strict";
 
   var TEXTES = {
-    fr: { html: "fr", nom: "Français", phrase: "Pouvoir, magie et dilemmes humains. Un chapitre à la fois.", panne: "Les liens ne s’affichent pas pour le moment. Réessaie dans quelques minutes." },
-    en: { html: "en", nom: "English", phrase: "Power, magic, and impossible choices. One chapter at a time.", panne: "The links aren’t loading right now. Try again in a few minutes." },
-    zh: { html: "zh-Hans", nom: "中文", phrase: "每个故事，都是另一个世界。", panne: "链接暂时无法显示，请几分钟后再试。" }
+    fr: { html: "fr", titre: "Langue", langues: { zh: "Chinois", en: "Anglais", fr: "Français" }, rednote: "REDnote", phrase: "Pouvoir, magie et dilemmes humains. Un chapitre à la fois.", panne: "Les liens ne s’affichent pas pour le moment. Réessaie dans quelques minutes." },
+    en: { html: "en", titre: "Language", langues: { zh: "Chinese", en: "English", fr: "French" }, rednote: "REDnote", phrase: "Power, magic, and impossible choices. One chapter at a time.", panne: "The links aren’t loading right now. Try again in a few minutes." },
+    zh: { html: "zh-Hans", titre: "语言", langues: { zh: "中文", en: "英语", fr: "法语" }, rednote: "小红书", phrase: "每个故事，都是另一个世界。", panne: "链接暂时无法显示，请几分钟后再试。" }
   };
-  // Langue du visiteur d'abord, puis chinois, anglais, français.
-  var ORDRE = { fr: ["fr", "zh", "en"], en: ["en", "zh", "fr"], zh: ["zh", "en", "fr"] };
 
   var ICONES = {
     tiktok: '<path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>',
@@ -215,6 +244,22 @@ ul + ul { margin-top: 18px; }
     rednote: '<rect x=".5" y="4" width="23" height="16" rx="4.5" fill="currentColor"/><text x="12" y="14.6" text-anchor="middle" font-size="7" font-weight="700" font-family="PingFang SC,Hiragino Sans,Noto Sans SC,Microsoft YaHei,sans-serif" class="creux">小红书</text>',
     youtube: '<path fill="currentColor" fill-rule="evenodd" d="M5 4h14a4.5 4.5 0 0 1 4.5 4.5v7A4.5 4.5 0 0 1 19 20H5A4.5 4.5 0 0 1 .5 15.5v-7A4.5 4.5 0 0 1 5 4Zm4.7 4.3v7.4l6.3-3.7-6.3-3.7Z"/>',
     autre: '<path fill="none" stroke="currentColor" stroke-width="2.1" d="M7 17 17 7M8 7h9v9"/>'
+  };
+
+  var bandes = "", etoiles = "";
+  for (var n = 0; n < 7; n++) bandes += "M0 " + (n * 40 / 13 + 20 / 26) + "h30";
+  for (n = 0; n < 12; n++) etoiles += '<circle cx="' + (1.8 + n % 4 * 2.8) + '" cy="' + (2 + Math.floor(n / 4) * 3.4) + '" r=".75"/>';
+  function etoile(x, y, rayon, angle) {
+    for (var p = "", k = 0; k < 10; k++) {
+      var a = angle + k * Math.PI / 5, d = k % 2 ? rayon * .382 : rayon;
+      p += (k ? "L" : "M") + (x + d * Math.sin(a)).toFixed(2) + " " + (y - d * Math.cos(a)).toFixed(2);
+    }
+    return p + "Z";
+  }
+  var DRAPEAUX = {
+    fr: '<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#0055a4" d="M0 0h10v20H0z"/><path fill="#ef4135" d="M20 0h10v20H20z"/>',
+    en: '<path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="' + bandes + '"/><path fill="#3c3b6e" d="M0 0h12v10.77H0z"/><g fill="#fff">' + etoiles + "</g>",
+    zh: '<path fill="#ee1c25" d="M0 0h30v20H0z"/><path fill="#ff0" d="' + etoile(5, 5, 3, 0) + etoile(10, 2, 1, .54) + etoile(12, 4, 1, .28) + etoile(12, 7, 1, 0) + etoile(10, 9, 1, .4) + '"/>'
   };
 
   var zone = document.getElementById("comptes");
@@ -244,21 +289,23 @@ ul + ul { margin-top: 18px; }
     return e;
   }
 
-  function bouton(l) {
+  function drapeau(code) { return '<svg class="drapeau" viewBox="0 0 30 20" aria-hidden="true">' + DRAPEAUX[code] + "</svg>"; }
+
+  function bouton(l, t) {
     var cle = l.plateforme.toLowerCase();
     var a = el("a", "lien");
     a.href = l.url;
     a.rel = "noopener";
     var boite = el("span");
     boite.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONES[cle] || ICONES.autre) + "</svg>";
-    var nom = el("span", "nom", cle === "rednote" ? "REDnote" : l.plateforme);
+    var nom = el("span", "nom", cle === "rednote" ? t.rednote : l.plateforme);
     nom.translate = false;
     var compte = el("span", "compte", l.compte);
     compte.translate = false;
     var textes = el("span");
     textes.append(nom, " ", compte);
-    var langue = el("span", "langue", TEXTES[l.langue].nom);
-    langue.lang = TEXTES[l.langue].html;
+    var langue = el("span", "langue", t.langues[l.langue]);
+    langue.insertAdjacentHTML("afterbegin", drapeau(l.langue));
     a.append(boite, textes, " ", langue);
     var li = el("li");
     li.append(a);
@@ -269,8 +316,11 @@ ul + ul { margin-top: 18px; }
     var t = TEXTES[langue];
     document.documentElement.lang = t.html;
     document.getElementById("phrase").textContent = t.phrase;
+    document.querySelector(".langues").setAttribute("aria-label", t.titre);
     document.querySelectorAll("[data-langue]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.langue === langue));
+      b.lang = t.html;
+      b.innerHTML = drapeau(b.dataset.langue) + "<span>" + t.langues[b.dataset.langue] + "</span>";
     });
 
     var liens = (Array.isArray(window.LIENS) ? window.LIENS : []).filter(function (l) {
@@ -279,20 +329,18 @@ ul + ul { margin-top: 18px; }
     zone.textContent = "";
     if (!liens.length) { zone.append(el("p", "panne", t.panne)); return; }
 
-    // Une liste par plateforme, dans l'ordre de liens.js. Dans chacune, la langue du visiteur d'abord.
+    // Une liste par plateforme. L'ordre est celui de liens.js, identique dans toutes les langues.
     var plateformes = [];
     liens.forEach(function (l) { if (plateformes.indexOf(l.plateforme) < 0) plateformes.push(l.plateforme); });
     plateformes.forEach(function (nom) {
       var ul = el("ul");
       ul.setAttribute("role", "list");
       ul.setAttribute("aria-label", nom);
-      ORDRE[langue].forEach(function (code) {
-        liens.forEach(function (l) {
-          if (l.plateforme !== nom || l.langue !== code) return;
-          var li = bouton(l);
-          li.setAttribute("data-couleur", code);
-          ul.append(li);
-        });
+      liens.forEach(function (l) {
+        if (l.plateforme !== nom) return;
+        var li = bouton(l, t);
+        li.setAttribute("data-plateforme", nom.toLowerCase());
+        ul.append(li);
       });
       zone.append(ul);
     });

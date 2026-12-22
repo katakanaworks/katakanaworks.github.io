@@ -9,14 +9,13 @@
 
   Pour ajouter un compte : copie une ligne { ... }, colle-la dessous, change les textes.
   Garde les guillemets et la virgule à la fin de la ligne.
-  Les plateformes s'affichent dans l'ordre de ce fichier.
-  Dans chaque plateforme, la langue du visiteur passe en premier.
+  Les comptes s'affichent toujours dans l'ordre de ce fichier, regroupés par plateforme.
 */
 window.LIENS = [
   { plateforme: "YouTube",   langue: "fr", compte: "@katakanaworks",    url: "https://www.youtube.com/@katakanaworks" },
-  { plateforme: "Instagram", langue: "en", compte: "@katakanaworks.en", url: "https://www.instagram.com/katakanaworks.en/" },
   { plateforme: "Instagram", langue: "fr", compte: "@katakanaworks",    url: "https://www.instagram.com/katakanaworks/" },
-  { plateforme: "TikTok",    langue: "en", compte: "@katakanaworks.en", url: "https://www.tiktok.com/@katakanaworks.en" },
+  { plateforme: "Instagram", langue: "en", compte: "@katakanaworks.en", url: "https://www.instagram.com/katakanaworks.en/" },
   { plateforme: "TikTok",    langue: "fr", compte: "@katakanaworks",    url: "https://www.tiktok.com/@katakanaworks" },
-  { plateforme: "REDnote",   langue: "zh", compte: "小红书 · katakanaworks", url: "https://www.rednote.com/user/profile/6a3d80b6000000000e03b800" },
+  { plateforme: "TikTok",    langue: "en", compte: "@katakanaworks.en", url: "https://www.tiktok.com/@katakanaworks.en" },
+  { plateforme: "REDnote",   langue: "zh", compte: "@katakanaworks", url: "https://www.rednote.com/user/profile/6a3d80b6000000000e03b800" },
 ];
