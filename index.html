@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Katakana Works</title>
-<meta name="description" content="原创动画 · Original anime · Anime original. Tous les comptes officiels de Katakana Works.">
+<meta name="description" content="原创动画 · Original anime · Anime original">
 <meta name="theme-color" content="#061026">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
@@ -30,12 +30,14 @@
 <link rel="icon" type="image/png" href="icone-64.png">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preload" as="image" href="logo.webp">
+<link rel="preload" as="image" href="regard.webp" media="(max-width: 899px)">
 
 <style>
 :root {
   --nuit: #061026;
-  --nuit-claire: #15254c;
-  --nuit-survol: #1e3263;
+  --bleu: #1b357f;
+  --bleu-survol: #24459f;
+  --electrique: #2f6bff;
   --ivoire: #fbf3e6;
   --ivoire-doux: #c5c8d2;
   --encre-douce: #3b435a;
@@ -90,24 +92,31 @@ ul { list-style: none; padding: 0; display: grid; gap: 10px; }
 h2 { font: 500 .9375rem/1.4 var(--texte); color: var(--ivoire-doux); margin: 22px 0 10px; }
 .lien {
   position: relative; isolation: isolate;
-  display: grid; grid-template-columns: 30px 1fr auto; column-gap: 16px; align-items: center;
-  min-height: 82px; padding: 10px calc(var(--biais) + 14px) 10px calc(var(--biais) + 8px);
+  display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; align-items: center;
+  min-height: 82px; padding: 10px calc(var(--biais) + 12px) 10px calc(var(--biais) + 10px);
   color: var(--ivoire); text-decoration: none;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 .lien::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--nuit-claire);
+  content: ""; position: absolute; inset: 0; z-index: -2; background: var(--bleu);
   clip-path: polygon(var(--biais) 0, 100% 0, calc(100% - var(--biais)) 100%, 0 100%);
   transition: background-color .15s;
 }
-.lien svg { width: 30px; height: 30px; display: block; }
-.creux { fill: var(--nuit-claire); }
-.principal .creux { fill: var(--ivoire); }
+/* Bloc coloré derrière l'icône */
+.lien::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--biais) * 2 + 50px); z-index: -1; background: var(--electrique);
+  clip-path: polygon(var(--biais) 0, 100% 0, calc(100% - var(--biais)) 100%, 0 100%);
+}
+.principal .lien::after { background: var(--rouge); }
+.lien svg { color: var(--ivoire); }
+.lien svg { width: 30px; height: 30px; display: block; margin-right: 31px; }
+.creux { fill: var(--electrique); }
+.principal .creux { fill: var(--rouge); }
 .nom { display: block; font: 400 1.5rem/1.15 var(--titre); }
 .compte { display: block; font-size: .875rem; line-height: 1.35; color: var(--ivoire-doux); overflow-wrap: anywhere; }
 .langue { font-size: .9375rem; }
-.lien:hover::before { background: var(--nuit-survol); }
-.lien:active::before { background: var(--rouge); }
+.lien:hover::before { background: var(--bleu-survol); }
+.lien:active { transform: scale(.98); }
 .principal .lien { color: var(--nuit); }
 .principal .lien::before { background: var(--ivoire); }
 .principal .compte { color: var(--encre-douce); }
@@ -115,11 +124,32 @@ h2 { font: 500 .9375rem/1.4 var(--texte); color: var(--ivoire-doux); margin: 22p
 :focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; }
 .panne { padding: 18px 0; }
 
+/* Téléphone : le regard en grand, puis le nom et tous les comptes */
+@media (max-width: 899px) {
+  body { position: relative; isolation: isolate; }
+  body::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: min(66vw, 400px); z-index: -1;
+    background: url(regard.webp) center 58% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 60%, transparent);
+    mask-image: linear-gradient(transparent, #000 16%, #000 60%, transparent);
+  }
+  .langues button { color: var(--ivoire); }
+  header { grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; padding: calc(min(50vw, 310px) - 52px) 0 18px; }
+  .logo { width: clamp(66px, 21.5vw, 104px); height: auto; margin-left: 0; }
+  .serie { display: none; }
+  .identite { grid-column: auto; padding: 0; }
+  h1 { font-size: clamp(1.6rem, 8.9vw, 2.9rem); }
+  .phrase { margin-top: 4px; font-size: .875rem; line-height: 1.4; color: var(--ivoire); }
+  ul { gap: 8px; }
+  h2 { margin: 14px 0 8px; color: var(--ivoire); }
+  .lien { min-height: 70px; padding-top: 7px; padding-bottom: 7px; }
+}
+
 @media (max-width: 359px) {
   :root { --biais: 18px; }
-  .logo { width: 120px; height: 120px; }
-  .lien { grid-template-columns: 26px 1fr auto; column-gap: 9px; padding-left: calc(var(--biais) + 2px); padding-right: calc(var(--biais) + 5px); }
-  .lien svg { width: 26px; height: 26px; }
+  .lien { column-gap: 6px; padding-left: calc(var(--biais) + 2px); padding-right: calc(var(--biais) + 3px); }
+  .lien::after { width: calc(var(--biais) * 2 + 30px); }
+  .lien svg { width: 26px; height: 26px; margin-right: 19px; }
   .compte { font-size: .8125rem; }
 }
 
@@ -191,6 +221,9 @@ h2 { font: 500 .9375rem/1.4 var(--texte); color: var(--ivoire-doux); margin: 22p
   function langueDuVisiteur() {
     var demande = new URLSearchParams(location.search).get("lang");
     if (TEXTES[demande]) return demande;
+    // Adresses /en, /fr et /zh
+    var page = document.documentElement.getAttribute("data-page");
+    if (TEXTES[page]) return page;
     if (TEXTES[lire()]) return lire();
     var liste = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
     for (var i = 0; i < liste.length; i++) {
