@@ -30,7 +30,8 @@
 <link rel="icon" type="image/png" href="../icone-64.png">
 <link rel="apple-touch-icon" href="../icone-180.png">
 <link rel="preload" as="image" href="../logo.webp">
-<link rel="preload" as="image" href="../regard.webp">
+<link rel="preload" as="image" href="../regard-tel.webp" media="(max-width: 899px)">
+<link rel="preload" as="image" href="../regard-pc.webp" media="(min-width: 900px)">
 
 <style>
 :root {
@@ -144,7 +145,7 @@ ul + ul { margin-top: 30px; }
   }
   header::before {
     content: ""; position: absolute; top: -48px; left: 50%; width: 100vw; height: min(100% + 24px, 68vw); transform: translateX(-50%); z-index: -1;
-    background: url(../regard.webp) center 58% / cover no-repeat;
+    background: url(../regard-tel.webp) center 58% / cover no-repeat;
     -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 60%, transparent);
     mask-image: linear-gradient(transparent, #000 16%, #000 60%, transparent);
   }
@@ -182,10 +183,10 @@ ul + ul { margin-top: 30px; }
   :root { --image: min(100vw - 27rem - 56px, 50vw + 13rem); }
   body::before {
     content: ""; position: absolute; top: 0; left: 0; z-index: -1; width: calc(var(--image)); height: min(calc(var(--image) * .67), 100%);
-    background: url(../regard.webp) center 58% / cover no-repeat;
-    -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 62%, transparent), linear-gradient(to right, #000 68%, transparent);
+    background: url(../regard-pc.webp) center 58% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 62%, transparent), linear-gradient(to right, #000 84%, transparent);
     -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(transparent, #000 14%, #000 62%, transparent), linear-gradient(to right, #000 68%, transparent);
+    mask-image: linear-gradient(transparent, #000 14%, #000 62%, transparent), linear-gradient(to right, #000 84%, transparent);
     mask-composite: intersect;
   }
   .page { max-width: 80rem; width: 100%; display: grid; grid-template: auto 1fr / 1fr 27rem; column-gap: 72px; }
