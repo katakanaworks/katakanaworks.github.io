@@ -35,12 +35,8 @@
 <style>
 :root {
   --nuit: #061026;
-  --bleu: #1b357f;
-  --bleu-survol: #24459f;
-  --electrique: #2f6bff;
   --ivoire: #fbf3e6;
   --ivoire-doux: #c5c8d2;
-  --encre-douce: #3b435a;
   --rouge: #e82a14;
   --titre: Didot, "Bodoni 72", "Playfair Display", "Noto Serif Display", ui-serif, Georgia, serif;
   --mincho: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", "Songti SC", serif;
@@ -51,6 +47,10 @@
   --titre: Didot, "Bodoni 72", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", ui-serif, serif;
   --texte: "Avenir Next", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
 }
+/* Une couleur par langue : chinois rouge, anglais doré, français bleu */
+[data-couleur="zh"] { --fond: #cf2410; --bloc: #97190a; --encre: var(--ivoire); }
+[data-couleur="en"] { --fond: #f5b83d; --bloc: #c98a12; --encre: var(--nuit); }
+[data-couleur="fr"] { --fond: #1f4fd6; --bloc: #1638a0; --encre: var(--ivoire); --trait: #6d9aff; }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--nuit); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
@@ -74,10 +74,10 @@ body {
   font: 500 .9375rem/1 var(--texte); color: var(--ivoire-doux); text-align: left;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
-.langues span { display: inline-block; padding: 6px 0; border-bottom: 2px solid transparent; }
+.langues span { display: inline-block; padding: 6px 0; border-bottom: 3px solid transparent; }
 .langues button:hover { color: var(--ivoire); }
 .langues [aria-pressed="true"] { color: var(--ivoire); }
-.langues [aria-pressed="true"] span { border-color: var(--rouge); }
+.langues [aria-pressed="true"] span { border-color: var(--trait, var(--fond)); }
 
 /* En-tête */
 header { display: grid; grid-template-columns: 1fr auto; align-items: start; padding: 14px 0 26px; }
@@ -94,34 +94,27 @@ ul + ul { margin-top: 18px; }
   position: relative; isolation: isolate;
   display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; align-items: center;
   min-height: 82px; padding: 10px calc(var(--biais) + 12px) 10px calc(var(--biais) + 10px);
-  color: var(--ivoire); text-decoration: none;
+  color: var(--encre); text-decoration: none;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 .lien::before {
-  content: ""; position: absolute; inset: 0; z-index: -2; background: var(--bleu);
+  content: ""; position: absolute; inset: 0; z-index: -2; background: var(--fond);
   clip-path: polygon(var(--biais) 0, 100% 0, calc(100% - var(--biais)) 100%, 0 100%);
   transition: background-color .15s;
 }
 /* Bloc coloré derrière l'icône */
 .lien::after {
-  content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--biais) * 2 + 50px); z-index: -1; background: var(--electrique);
+  content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--biais) * 2 + 50px); z-index: -1; background: var(--bloc);
   clip-path: polygon(var(--biais) 0, 100% 0, calc(100% - var(--biais)) 100%, 0 100%);
 }
-.principal .lien::after { background: var(--rouge); }
-.lien svg { color: var(--ivoire); }
 .lien svg { width: 30px; height: 30px; display: block; margin-right: 31px; }
-.creux { fill: var(--electrique); }
-.principal .creux { fill: var(--rouge); }
+.creux { fill: var(--bloc); }
 .nom { display: block; font: 400 1.5rem/1.15 var(--titre); }
-.compte { display: block; font-size: .875rem; line-height: 1.35; color: var(--ivoire-doux); overflow-wrap: anywhere; }
+.compte { display: block; font-size: .875rem; line-height: 1.35; overflow-wrap: anywhere; }
 .langue { font-size: .9375rem; }
-.lien:hover::before { background: var(--bleu-survol); }
+.lien:hover { filter: brightness(1.12); }
 .lien:active { transform: scale(.98); }
-.principal .lien { color: var(--nuit); }
-.principal .lien::before { background: var(--ivoire); }
-.principal .compte { color: var(--encre-douce); }
-.principal .lien:hover::before { background: #fff; }
-:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ivoire); outline-offset: 3px; }
 .panne { padding: 18px 0; }
 
 /* Téléphone : tout tient sur un écran. Les boutons suivent la hauteur, le regard prend la place restante. */
@@ -184,9 +177,9 @@ ul + ul { margin-top: 18px; }
 <body>
 <div class="page">
   <nav class="langues" aria-label="语言 · Language · Langue">
-    <button type="button" data-langue="zh" lang="zh-Hans"><span>中文</span></button>
-    <button type="button" data-langue="en" lang="en"><span>English</span></button>
-    <button type="button" data-langue="fr" lang="fr"><span>Français</span></button>
+    <button type="button" data-langue="zh" data-couleur="zh" lang="zh-Hans"><span>中文</span></button>
+    <button type="button" data-langue="en" data-couleur="en" lang="en"><span>English</span></button>
+    <button type="button" data-langue="fr" data-couleur="fr" lang="fr"><span>Français</span></button>
   </nav>
 
   <header>
@@ -287,7 +280,6 @@ ul + ul { margin-top: 18px; }
     if (!liens.length) { zone.append(el("p", "panne", t.panne)); return; }
 
     // Une liste par plateforme, dans l'ordre de liens.js. Dans chacune, la langue du visiteur d'abord.
-    var trouve = liens.some(function (l) { return l.langue === langue; });
     var plateformes = [];
     liens.forEach(function (l) { if (plateformes.indexOf(l.plateforme) < 0) plateformes.push(l.plateforme); });
     plateformes.forEach(function (nom) {
@@ -298,7 +290,7 @@ ul + ul { margin-top: 18px; }
         liens.forEach(function (l) {
           if (l.plateforme !== nom || l.langue !== code) return;
           var li = bouton(l);
-          if (code === langue || !trouve) li.className = "principal";
+          li.setAttribute("data-couleur", code);
           ul.append(li);
         });
       });
