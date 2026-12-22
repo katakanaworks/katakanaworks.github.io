@@ -321,8 +321,6 @@ ul + ul { margin-top: 30px; }
     document.querySelector(".langues").setAttribute("aria-label", t.titre);
     document.querySelectorAll("[data-langue]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.langue === langue));
-      b.lang = t.html;
-      b.innerHTML = drapeau(b.dataset.langue) + "<span>" + t.langues[b.dataset.langue] + "</span>";
     });
 
     var liens = (Array.isArray(window.LIENS) ? window.LIENS : []).filter(function (l) {
@@ -349,6 +347,8 @@ ul + ul { margin-top: 30px; }
   }
 
   document.querySelectorAll("[data-langue]").forEach(function (b) {
+    // En haut, chaque langue garde toujours son propre nom : 中文, English, Français.
+    b.insertAdjacentHTML("afterbegin", drapeau(b.dataset.langue));
     b.addEventListener("click", function () { garder(b.dataset.langue); afficher(b.dataset.langue); });
   });
   afficher(langueDuVisiteur());
