@@ -206,6 +206,21 @@ ul + ul { margin-top: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (forced-colors: active) { .lien { border: 1px solid; } }
+#minuit {display:flex;align-items:center;justify-content:flex-end;gap:14px;width:fit-content;margin:18px 0 0 auto;background:#102040;border:1px solid #516589;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;font:700 1rem/1.2 var(--texte);padding-left:18px;align-self:end;justify-self:end}
+#minuit img {display:block;width:75px;height:96px;object-fit:cover;order:2}
+#minuit span:after {content:" ↗";color:#91ecff}
+#minuit:hover, #minuit:focus-visible {border-color:#91ecff}
+@media(min-width:900px){#minuit{grid-column:2}}
+@media(min-width:900px) and (max-width:1149px){body{padding-inline:26px}.page{column-gap:22px;grid-template-columns:1fr 25rem}header{column-gap:12px}h1{font-size:3.3vw}}
+@media(min-width:1150px){
+.page{grid-template-columns:minmax(0,1fr) 25rem clamp(148px,13vw,200px);column-gap:32px}
+#minuit{grid-column:3;align-self:center;flex-direction:column;gap:0;margin:0;padding:0;width:100%}
+#minuit img{width:100%;height:auto;order:0}
+#minuit span{padding:14px 0;font-size:.95rem}
+header{column-gap:14px}
+h1{font-size:clamp(2rem,3.2vw,3.3rem)}
+:root{--image:calc(100vw - 25rem - 13vw - 90px)}
+}
 </style>
 </head>
 <body>
@@ -227,6 +242,7 @@ ul + ul { margin-top: 30px; }
   <main id="comptes">
     <noscript>请启用 JavaScript 以查看账号。 · Turn on JavaScript to see the accounts. · Active JavaScript pour voir les comptes.</noscript>
   </main>
+  <a id="minuit" href="/minuit/"><img src="/minuit/cover.png" alt="" width="180" height="320"><span>Prompt gratuit</span></a>
 </div>
 
 <script src="../liens.js?v=3"></script>
@@ -318,6 +334,9 @@ ul + ul { margin-top: 30px; }
     var t = TEXTES[langue];
     document.documentElement.lang = t.html;
     document.getElementById("phrase").textContent = t.phrase;
+    var minuit = document.getElementById("minuit");
+    minuit.href = "/minuit/?lang=" + langue;
+    minuit.querySelector("span").textContent = {fr:"Prompt gratuit",en:"Free prompt",zh:"免费提示词"}[langue];
     document.querySelector(".langues").setAttribute("aria-label", t.titre);
     document.querySelectorAll("[data-langue]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.langue === langue));
