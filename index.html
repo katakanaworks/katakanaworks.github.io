@@ -318,6 +318,15 @@ ul + ul { margin-top: 30px; }
     var t = TEXTES[langue];
     document.documentElement.lang = t.html;
     document.getElementById("phrase").textContent = t.phrase;
+    var minuit = document.getElementById("minuit");
+    if (!minuit) {
+      minuit = document.createElement("a");
+      minuit.id = "minuit";
+      minuit.style.cssText = "display:inline-block;margin-top:6px;color:#fff;background:#192e58;border:1px solid #9deafa;border-radius:20px;padding:7px 14px;font:bold 14px/1.3 sans-serif;text-decoration:none";
+      document.getElementById("phrase").after(minuit);
+    }
+    minuit.href = "/minuit/?lang=" + langue;
+    minuit.textContent = {fr:"Minuit · Prompt gratuit ↗",en:"Midnight · Free prompt ↗",zh:"午夜 · 免费提示词 ↗"}[langue];
     document.querySelector(".langues").setAttribute("aria-label", t.titre);
     document.querySelectorAll("[data-langue]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.langue === langue));
